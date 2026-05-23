@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 32" width="132" height="32" role="img" aria-label="bychat">
+  <defs>
+    <linearGradient id="bychat-logo-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c" />
+      <stop offset="50%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#bychat-logo-grad)" d="M7 5h18a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H14l-6 5a1 1 0 0 1-1.6-.8V24H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z" />
+  <text x="40" y="22" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="600" letter-spacing="-0.5" fill="#737373">bychat</text>
+</svg>

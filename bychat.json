@@ -1,0 +1,37 @@
+{
+  "//": "bychat platform manifest — declares how this template runs/builds/serves. See docs/multi-runtime-design.md in the appbychat repo. This is a SINGLE-PORT full-stack Node template: in prod the backend serves the built frontend + the /api routes on one port.",
+  "runtime": "node",
+  "kind": "fullstack",
+
+  "//dev": "In dev, Vite serves the app on $PORT (HMR, public) and proxies /api to the backend on :3001. The browser only ever talks to $PORT, so the existing single-vite-port preview surface works unchanged.",
+  "devCmd": "npm run dev",
+  "port": 5173,
+
+  "//prod": "In prod there is ONE process and ONE port: build the frontend, then the backend serves frontend/dist AND /api together.",
+  "buildCmd": "npm run build",
+  "startCmd": "npm --prefix backend start",
+  "outDir": "frontend/dist",
+  "servePort": 3001,
+
+  "frontend": {
+    "dir": "frontend",
+    "devCmd": "vite dev --host --port $PORT",
+    "buildCmd": "tsc -b && vite build",
+    "outDir": "frontend/dist"
+  },
+
+  "backend": {
+    "dir": "backend",
+    "devCmd": "tsx watch src/index.ts",
+    "buildCmd": "tsc -p tsconfig.json",
+    "startCmd": "node dist/index.js",
+    "port": 3001,
+    "servesFrontend": true
+  },
+
+  "//served": "\"server\" because the backend is a long-running process that serves the app. Publishing a server app needs the permanent-pod published path (see multi-runtime-design.md), not the static-nginx path.",
+  "served": "server",
+
+  "//install": "Both workspaces must have deps installed before dev/build.",
+  "installCmd": "npm --prefix frontend install && npm --prefix backend install"
+}

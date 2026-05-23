@@ -1,0 +1,23 @@
+{
+  "name": "full-stack-template",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Vite + React frontend and a ts-node (Express) backend, served together on a single port. SQLite by default, Supabase when configured.",
+  "scripts": {
+    "//dev": "Dev: Vite on :5173 (HMR) proxies /api to the backend on :3001. Open http://localhost:5173.",
+    "dev": "concurrently -n frontend,backend -c cyan,magenta \"npm:dev:frontend\" \"npm:dev:backend\"",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "//build": "Build the frontend FIRST, then the backend. The built backend serves frontend/dist + /api on a single port.",
+    "build": "npm --prefix frontend run build && npm --prefix backend run build",
+    "//start": "Prod: run ONLY the backend — it serves the built frontend and the API on one port (PORT, default 3001).",
+    "start": "npm --prefix backend start",
+    "typecheck": "npm --prefix frontend run typecheck && npm --prefix backend run typecheck",
+    "lint": "npm --prefix frontend run lint && npm --prefix backend run lint",
+    "//install": "Installs deps for both workspaces. Run once after cloning.",
+    "install:all": "npm --prefix frontend install && npm --prefix backend install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
