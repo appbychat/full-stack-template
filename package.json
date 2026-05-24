@@ -3,6 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "description": "Vite + React frontend and a ts-node (Express) backend, served together on a single port. SQLite by default, Supabase when configured.",
+  "//workspaces": "npm workspaces: a SINGLE root `npm install` (or `npm ci`) installs deps for BOTH frontend and backend. This is what lets the CI/preview pipeline — which only runs one install at the repo root — build the app. Don't remove without also teaching the pipeline to install per-workspace.",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
     "//dev": "Dev: Vite on :5173 (HMR) proxies /api to the backend on :3001. Open http://localhost:5173.",
     "dev": "concurrently -n frontend,backend -c cyan,magenta \"npm:dev:frontend\" \"npm:dev:backend\"",

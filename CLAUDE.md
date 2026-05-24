@@ -3,6 +3,25 @@
 Guidance for Claude Code when working in this repository. **Read this before
 making changes** — it encodes the rules that keep this template working.
 
+## ⛔ STOP — read this first (the #1 mistake)
+
+This is a **monorepo**: the web app lives in **`frontend/`** and the API in
+**`backend/`**. To build the user's app you **EDIT THE FILES IN `frontend/` AND
+`backend/`** — you replace `frontend/src/pages/home.tsx` (the "coming soon"
+placeholder) with the real landing, add pages under `frontend/src/pages/`, add
+routes under `backend/src/routes/`, etc.
+
+**DO NOT scaffold a new app at the repo root.** Never create a root-level `src/`,
+`index.html`, `vite.config.ts`, or `package.json`. The build pipeline builds
+**`frontend/`** — anything you put at the root is IGNORED and the deployed app
+will still show the template's "coming soon" placeholder. If you find yourself
+running `npm create vite` or writing `src/...` at the root, you are doing it
+wrong: go edit `frontend/` instead.
+
+The repo root holds only the monorepo glue (`bychat.json`, the workspaces
+`package.json`, `CLAUDE.md`). Application code lives ONLY in `frontend/` and
+`backend/`.
+
 ## What this is
 
 A full-stack TypeScript app served on a **single port / single origin**:
